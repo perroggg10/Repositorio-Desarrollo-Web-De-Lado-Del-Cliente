@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>El Rincón Del Gaming</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const ir=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
+const notas=[
+  {t:"GTA VI confirma fecha de Preventas (No hay Nuevo retraso)",c:"Rockstar confirma que el juego llegara 100% en noviembre de 2026 terminando esas filtraciones de futuro nuevo retraso, Lanzando fecha de preventas, 'Las preventas de Grand Theft Auto VI comenzarán oficialmente el 25 de junio en tiendas digitales y en otros minoristas seleccionados.' Asi lo confirmaron desde su cuenta de X y su web oficial.",cat:"Anuncio"},
+  {t:"Xbox cierra tres estudios historicos",c:"Microsoft anuncia la cancelacion de proyectos en Arkane Austin y Tango Gameworks en una reestructuracion interna.",cat:"Industria"},
+  {t:"Se filtra posible precio de GTA IV $200 la mas cara",c:"Las filtraciones indican que la version basica sera de $80USD-90Euros en europa, la coleccionista $200USD una locura.",cat:"De no creer"},
+  {t:"Elden Ring supera 25 millones de copias",c:"FromSoftware confirma el hito con un mensaje de agradecimiento y pistas sobre futuros DLC del titulo.",cat:"Industria"},
+];
+const esports=[
+  {t:"Falcons gana el IEM Cologne Major 2026",c:"Falcons vence a FURIA en la gran final del IEM Cologne Major 2026 y se corona campeon en uno de los torneos de CS2 mas importantes del año.",juego:"CS2",fecha:"22 Junio 2026"},
+  {t:"Leviatan avanza a la Gran Final de VALORANT Masters London",c:"Leviatan derrota a EDward Gaming 3-0 en la final del cuadro inferior y asegura su lugar en la gran final del torneo.",juego:"VALORANT",fecha:"22 Junio 2026"},
+  {t:"MSI 2026 de LoL arranca en Daejeon, Corea del Sur",c:"El Mid-Season Invitational 2026 con bolsa de premios de $2,000,000 reune a los mejores equipos del mundo en suelo coreano.",juego:"League of Legends",fecha:"17 Junio 2026"},
+  {t:"NAVI Junior elimina a Besiktas en VALORANT Challengers EMEA",c:"NAVI Junior derrota a Besiktas Esports 2-0 y Barça eSports cae ante Enterprise en la jornada de hoy del Challengers EMEA Stage 3.",juego:"VALORANT",fecha:"22 Junio 2026"},
+  {t:"NASS Vence a ZEN el mejor del mundo en las clasificatorias al mundial en Europa de Rocket League",c:"NASS el maroqui vence a ZEN el mejor del mundo en la RLCS de 1VS1 dandole el pase al mundial de rocket league que se disputara en Texas. ZEN remonto haciendo llegar al septimo mapa estando 3 partidas por debajo, pero apesar de ganar 3 juegos seguidos no le fue suficiente para vencer a NASS perdiendo la oportunidad de ser el unico jugador en ganar los 3 mundiales, ya teniendo el de 3vs3 y 2vs2 faltandole el de 1vs1.",juego:"Rocket League",fecha:"21 Junio 2026"},
+  {t:"Esports World Cup 2026 anuncia sede en Paris con $2M en premios",c:"El torneo multijuego mas grande del año se celebrara en Paris con competencias de VALORANT, PUBG y otros titulos.",juego:"Multijuego",fecha:"21 Junio 2026"},
+];
+
+function Nav(){
+  return <nav>
+    <div className="logo"><span>El Rincon</span> Del Gaming</div>
+    <ul>{["inicio","noticias","esports","ofertas","contacto"].map(l=><li key={l}><a href={"#"+l}>{l}</a></li>)}</ul>
+  </nav>;
+}
+function Inicio(){return(
+  <section id="inicio"><div className="wrap">
+    <p className="label">Noticias gaming de ultima hora</p>
+    <h1><span>El Rincon</span><br/>Del Gaming</h1>
+    <p className="mu" style={{maxWidth:440}}>Tu fuente de noticias, ofertas y tendencias del mundo gamer.</p>
+    <div className="btns">
+      <button className="btn btn-fill" onClick={()=>ir("noticias")}>Ver noticias</button>
+      <button className="btn btn-out" onClick={()=>ir("ofertas")}>Ofertas del dia</button>
+    </div>
+  </div></section>
+);}
+function Noticias(){
+  const[f,setF]=useState("Todos");
+  const filtradas=f==="Todos"?notas:notas.filter(n=>n.cat===f);
+  return(<section id="noticias"><div className="wrap">
+    <p className="label">Ultima hora</p><h2>Noticias</h2><div className="bar"/>
+    <div className="filters">{["Todos","Anuncio","Industria","De no creer"].map(c=><button key={c} className={f===c?"filter active":"filter"} onClick={()=>setF(c)}>{c}</button>)}</div>
+    <div className="cards">{filtradas.map(n=>(
+      <div className="card" key={n.t}>
+        <div className="role">{n.cat}</div>
+        <div className="ntitle">{n.t}</div>
+        <p className="mu">{n.c}</p>
+      </div>
+    ))}</div>
+  </div></section>);
+}
+function Esports(){
+  const[f,setF]=useState("Todos");
+  const juegos=[...new Set(esports.map(e=>e.juego))];
+  const filtrados=f==="Todos"?esports:esports.filter(e=>e.juego===f);
+  return(<section id="esports"><div className="wrap">
+    <p className="label">Resultados y noticias en vivo</p><h2>Esports</h2><div className="bar"/>
+    <div className="filters">
+      <button className={f==="Todos"?"filter active":"filter"} onClick={()=>setF("Todos")}>Todos</button>
+      {juegos.map(j=><button key={j} className={f===j?"filter active":"filter"} onClick={()=>setF(j)}>{j}</button>)}
+    </div>
+    <div className="cards">{filtrados.map(e=>(
+      <div className="card" key={e.t}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:".3rem"}}>
+          <div className="role">{e.juego}</div>
+          <span style={{fontSize:".65rem",color:"var(--mu)"}}>{e.fecha}</span>
+        </div>
+        <div className="ntitle">{e.t}</div>
+        <p className="mu">{e.c}</p>
+      </div>
+    ))}</div>
+  </div></section>);
+}
+function Ofertas(){
+  const[data,setData]=useState([]);
+  const[st,setSt]=useState("cargando");
+  useEffect(()=>{
+    fetch("https://www.cheapshark.com/api/1.0/deals?sortBy=savings&pageSize=6&storeID=1")
+      .then(r=>r.json()).then(d=>{setData(d);setSt("ok");}).catch(()=>setSt("error"));
+  },[]);
+  return(<section id="ofertas"><div className="wrap">
+    <p className="label">Via CheapShark API</p><h2>Ofertas De no creer en Steam</h2><div className="bar"/>
+    <p className="mu">Juegos en oferta ahora mismo.</p>
+    {st==="cargando"&&<p className="mu" style={{marginTop:"1rem"}}>Cargando...</p>}
+    {st==="error"&&<p style={{color:"#c0392b",marginTop:"1rem"}}>No se pudieron cargar los datos.</p>}
+    {st==="ok"&&<div className="ngrid">{data.map(g=>(
+      <div className="nc" key={g.dealID}>
+        <span className="ns">Steam</span>
+        <a href={"https://www.cheapshark.com/redirect?dealID="+g.dealID} target="_blank" rel="noopener">{g.title}</a>
+        <span className="nd"><b style={{color:"var(--ac2)"}}>${g.salePrice}</b> <s style={{opacity:.5}}>${g.normalPrice}</s> <span style={{color:"#4caf50"}}>-{Math.round(g.savings)}%</span></span>
+      </div>
+    ))}</div>}
+  </div></section>);
+}
+function Contacto(){
+  const[f,setF]=useState({n:"",t:""});
+  const[ok,setOk]=useState(false);
+  const u=k=>e=>setF({...f,[k]:e.target.value});
+  const send=()=>{
+    if(!f.n||!f.t){alert("Completa todos los campos");return;}
+    setF({n:"",t:""});setOk(true);setTimeout(()=>setOk(false),4000);
+  };
+  return(<section id="contacto"><div className="wrap">
+    <p className="label">Escribenos</p><h2>Contacto</h2><div className="bar"/>
+    <p className="mu" style={{marginBottom:"1rem"}}>Tienes un tip o sugerencia? Cuentanos para seguir mejorando el blog.</p>
+    <div className="form">
+      <label>Nombre</label><input value={f.n} onChange={u("n")} placeholder="Tu nombre o alias"/>
+      <label>Mensaje</label><textarea value={f.t} onChange={u("t")} placeholder="Escribe aqui..."/>
+      <div style={{marginTop:".8rem"}}><button className="btn btn-fill" onClick={send}>Enviar</button></div>
+      {ok&&<div className="ok">Gracias, tu mensaje fue recibido.</div>}
+    </div>
+  </div></section>);
+}
+function App(){return<><Nav/><Inicio/><Noticias/><Esports/><Ofertas/><Contacto/>
+  <footer>El Rincon Del Gaming — 2026</footer></>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
